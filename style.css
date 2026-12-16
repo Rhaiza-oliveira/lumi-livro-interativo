@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  background-color: #12343b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='%23e8a33d' stroke-opacity='.15' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 75C10 55 15 25 40 10C65 25 70 55 40 75ZM40 25V90'/%3E%3Cpath d='M205 30A30 30 0 1 0 230 78A24 24 0 1 1 205 30Z'/%3E%3Cpath d='M70 175l7 18 18 7-18 7-7 18-7-18-18-7 18-7z'/%3E%3Cpath d='M190 190C160 150 145 190 188 200C155 215 175 240 190 205C205 240 225 215 192 200C235 190 220 150 190 190ZM190 188V215'/%3E%3C/svg%3E");
+}
+
+/* o livro: uma caixa no meio da tela */
+.livro {
+  position: relative;
+  width: min(90vw, 460px);
+  height: min(90vh, 640px);
+}
+
+/* cada folha ocupa o livro inteiro, uma em cima da outra */
+.pagina {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  background: #fdf6e9;
+  color: #3b2f26;
+  text-align: center;
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 40%);
+  cursor: pointer;
+}
+
+.pagina img {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  object-fit: contain;
+}
+
+.pagina p {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.capa {
+  z-index: 1;
+  background: #e8a33d;
+}
+
+.capa h1 {
+  font-size: 1.5rem;
+}
+
+.fim h2 {
+  font-size: 3rem;
+}
+
+/* ===== virada 3D ===== */
+.livro {
+  perspective: 1800px;
+}
+
+.pagina {
+  transform-origin: left center;
+  transition: transform 1s ease-in-out;
+  backface-visibility: hidden;
+}
+
+.pagina.virada {
+  transform: rotateY(-180deg);
+  pointer-events: none;
+}
+
+/* TESTE: vamos apagar no próximo passo
+.livro:hover .capa {
+  transform: rotateY(-180deg);
+}
+*/
+
+.botoes {
+  position: fixed;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.botoes button {
+  padding: 8px 14px;
+  border: 2px solid #e8a33d;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.voltar {
+  background: #e8a33d;
+  color: #12343b;
+}
+
+.inicio {
+  background: #12343b;
+  color: #e8a33d;
+}
+
+/* deixa espaço embaixo pros botões */
+body {
+  padding-bottom: 56px;
+  box-sizing: border-box;
+}
+
+.livro {
+  height: min(82vh, 640px);
+}
